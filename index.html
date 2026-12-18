@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Broke to B.L.I.N.G. Declarations</title>
-<meta name="description" content="A faith-filled collection of Scripture-inspired declarations for the seasons when life feels broken, uncertain, or hard to rebuild. FREE.">
+<meta name="description" content="A faith-filled collection of Scripture-inspired declarations and prayers for the times when life feels broken, uncertain, or hard to rebuild.">
 <meta property="og:title" content="The Broke to B.L.I.N.G. Declarations">
-<meta property="og:description" content="Scripture-inspired declarations for the woman rebuilding with God. FREE.">
+<meta property="og:description" content="Scripture-inspired declarations for the woman rebuilding with God.">
 <meta property="og:image" content="https://broketobling.com/og-image.jpg">
 <meta property="og:url" content="https://broketobling.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -135,13 +135,13 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
       <section class="main">
         <h1 id="title">The Broke to B.L.I.N.G. Declarations <span class="free-h">– <strong>FREE</strong></span></h1>
         <div class="by"><img src="crystal.jpg" alt=""><span>Crystal Archie</span></div>
-        <p class="intro" id="intro"><b>Scripture-inspired declarations and prayers</b> for the seasons when life feels broken and hard to rebuild, read to you by Crystal in her own voice. It’s <b>FREE</b>.</p>
+        <p class="intro" id="intro"><b>Scripture-inspired declarations and prayers</b> for the times when life feels broken and hard to rebuild. Press play, listen along, and speak them over your life.</p>
         <div class="desc" id="desc">
-          <p><b>The Broke to B.L.I.N.G. Declarations</b> is a faith-filled collection of Scripture-inspired declarations for the seasons when life feels broken, uncertain, or hard to rebuild.</p>
-          <p>Use these words to pause, pray, and speak truth over the areas of life that need hope and renewal, from faith and identity to family, health, finances, and purpose. Each declaration is a reminder that a difficult season does not define your whole story, and with God, you can believe again and take your next step.</p>
-          <p>Open the guide on your phone, choose a section that speaks to where you are today, and declare it over your life. Hear Crystal read every declaration and prayer in her own voice.</p>
+          <p><b>The Broke to B.L.I.N.G. Declarations</b> is a faith-filled collection of Scripture-inspired declarations for the times when life feels broken, uncertain, or hard to rebuild.</p>
+          <p>Use these words to pause, pray, and speak truth over the areas of life that need hope and renewal, from faith and identity to family, health, finances, and purpose. Each declaration is a reminder that a difficult time does not define your whole story, and with God, you can believe again and take your next step.</p>
+          <p>Open the guide on your phone, choose a section that speaks to where you are today, and declare it over your life. Every declaration and prayer has a recording you can play, so you can listen along and declare it with Crystal.</p>
           <p class="bling">Believe Big. Leave a Legacy. Inspire Greatness. Never Give Up. Glorify God.</p>
-          <p>This interactive guide is <b>FREE</b>. No card, no catch. I simply want you to have these declarations.</p>
+          <p>No card, no catch. I simply want you to have these declarations.</p>
         </div>
         <div class="seed" id="seed">
           <span class="m-lbl">Feel led to sow a seed?</span>
@@ -152,7 +152,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
 
       <aside class="side" id="side">
         <form id="buy" novalidate style="display:grid;gap:14px">
-          <span class="tag" id="tag">FREE</span>
+          <span class="tag" id="tag" hidden>FREE</span>
           <div id="payBits" hidden style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0">
           <label class="lbl" for="amt" id="amtLbl">Choose your gift:</label>
           <div class="price"><span class="cur" aria-hidden="true">$</span><input id="amt" inputmode="decimal" autocomplete="off" value="0" aria-describedby="amtNote"></div>
@@ -186,7 +186,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
     </div>
   </article>
 </main>
-<div class="stick" id="stick" aria-hidden="true"><span><b>100% FREE</b>Hear Crystal read every declaration</span><a href="#side" data-to-side tabindex="-1">I want this!</a></div>
+<div class="stick" id="stick" aria-hidden="true"><span><b>Broke to B.L.I.N.G.</b>Declarations and prayers</span><a href="#side" data-to-side tabindex="-1">I want this!</a></div>
 <div class="sp" id="sp" role="status" aria-live="polite"><img src="diamond.png" alt=""><div><b id="spText"></b><span id="spTime"></span></div><button type="button" id="spX" aria-label="Hide notifications">×</button></div>
 <footer><span>Broke to B.L.I.N.G. · with Crystal</span><span>Secure checkout by Stripe</span></footer>
 <div class="credit"><span class="cby">App created with <span aria-label="love">♥</span> by <b>FutureWorks</b></span><span class="dot">·</span><a href="https://gofutureworks.com/custom-app" target="_blank" rel="noopener">Want your own custom app? Apply here →</a></div>
@@ -208,7 +208,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
       '<p>Your support also brings her one step closer to returning to Africa to continue the work of <b>The Treasured Foundation</b>, the nonprofit she founded. It works alongside families in Ethiopia who are facing deep poverty and need safe homes, opportunities to earn a living, and hope for a brighter future.</p>'+
       '<p>Choose any amount below. Your support is never required, and it is deeply appreciated.</p>'+
       '<p class="bling">“You must each decide in your heart how much to give. And don’t give reluctantly or in response to pressure. ‘For God loves a person who gives cheerfully.’” 2 Corinthians 9:7 (NLT)</p>';
-    $("tag").textContent="$1+"; $("payBits").hidden=false; $("seed").hidden=true; amt.value="10";
+    $("tag").textContent="$1+"; $("tag").hidden=false; $("payBits").hidden=false; $("seed").hidden=true; amt.value="10";
     $("amtNote").textContent="Secure payment by card, Apple Pay, or Google Pay."; cta.textContent="Give now"; $("meta").hidden=true; $("mission").hidden=true;
   }
   $("chips").innerHTML=CHIPS.map(function(v){return '<button type="button" class="chip" data-v="'+v+'" aria-pressed="false">$'+v+'</button>';}).join("")+'<button type="button" class="chip chip-other" data-other="1" aria-pressed="false">Other</button>';
