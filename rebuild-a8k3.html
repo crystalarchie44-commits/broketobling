@@ -1541,7 +1541,7 @@ var voice=null, voiceBtn=null;
 function stopVoice(){ if(voice){ try{voice.pause();}catch(e){} } if(voiceBtn){ voiceBtn.classList.remove("on"); voiceBtn.setAttribute("aria-pressed","false"); var sb=voiceBtn.querySelector(".lsub"); if(sb) sb.textContent=sb.getAttribute("data-idle"); } voice=null; voiceBtn=null; }
 function listenHTML(sub){ return '<button class="listen" type="button" id="listen" aria-pressed="false">'+
   '<span class="lav"><img src="crystal.jpg" alt="" width="64" height="64"><span class="play"><svg class="ic-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2 H5.6 V12 H3 Z M8.4 2 H11 V12 H8.4 Z" fill="currentColor"/></svg></span></span>'+
-  '<span class="listen-txt"><em class="lk">In her own voice</em><b>Hear Crystal read this</b><span class="lsub" id="listenSub" data-idle="'+sub+'">'+sub+'</span></span>'+
+  '<span class="listen-txt"><em class="lk">Listen along</em><b>Declare it with me</b><span class="lsub" id="listenSub" data-idle="'+sub+'">'+sub+'</span></span>'+
   '<span class="wave" aria-hidden="true">'+(function(){var o="";for(var i=0;i<14;i++){o+='<i style="height:'+(6+Math.round(Math.abs(Math.sin(i*1.7))*16))+'px;animation-delay:'+(i*.07)+'s"></i>';}return o;})()+'</span></button>'; }
 function fmtT(t){ t=Math.max(0,Math.round(t||0)); return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2); }
 function wireListen(file){
