@@ -27,7 +27,7 @@
 if(/[?&]access=/.test(q)){localStorage.setItem("bling-access",JSON.stringify({via:(q.match(/access=([^&]*)/)||[])[1]||"link",at:Date.now()}));history.replaceState(null,"",location.pathname);}
 if(!ok){location.replace("/");}}catch(e){}})();</script>
 <script>(function(){try{var a=JSON.parse(localStorage.getItem("bling-access")||"{}");if(a.via==="daughterland")document.documentElement.classList.add("dl-member");}catch(e){}})();</script>
-<style>.dl-member .contrib,.dl-member .invite,.dl-member .fw-credit{display:none!important}.dl-member .nlt-credit{margin-top:0}</style>
+<style>.dl-member .contrib,.dl-member .invite,.dl-member .fw-credit,.dl-member .letter-give{display:none!important}.dl-member .nlt-credit{margin-top:0}</style>
 <title>Broke to B.L.I.N.G. Declarations</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -563,6 +563,8 @@ body:not(.on-home) .vignette{background:radial-gradient(70% 80% at 50% 45%,rgba(
 .bar-r{justify-self:end;display:flex;align-items:center;gap:8px}
 .music{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-faint);display:grid;place-items:center;color:var(--mist);transition:color .3s,border-color .3s,box-shadow .3s}
 .bar-r{position:relative}
+.page.letter-page .letter-give{font-size:15px;line-height:1.6;color:#CFC4B2;border-top:1px solid rgba(217,188,134,.25);padding-top:16px;margin-top:6px}
+.letter-give a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
 .contrib-photo{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 16px;border:1px solid rgba(217,188,134,.35)}
 .page.letter-page{gap:18px!important}
 .page.letter-page .dear{margin-bottom:-4px}
@@ -1587,6 +1589,7 @@ function letter(){
      '<p>The Bible says, “Death and life are in the power of the tongue, and those who love it will eat its fruit” (Proverbs 18:21, NKJV). Our words carry weight, and nothing carries more weight than God\'s own Word spoken out loud over our lives. In my hardest moments, when I had nothing left to hold onto, I held onto His promises and kept speaking them, day after day.</p>'+
      '<p>Every declaration here is built on what God has already promised. When you press play, you won\'t be doing this alone. I recorded each one praying over you and declaring His Word with you. Wherever you are and whatever you\'re facing, I\'m standing with you, reminding you of His promises and believing His goodness over your life.</p>'+
      '<div class="sig"><span>With love,</span><b>Crystal</b></div>'+
+     '<p class="letter-give">Want to be part of what God is doing in Ethiopia? <a href="https://www.thetreasuredfoundation.org/donate" target="_blank" rel="noopener">Sow a seed →</a></p>'+
    '</article>'+
    '<div class="sec-foot"><button class="btn" type="button" data-go="'+(!state.onboarded&&!isStandalone()?'save':'welcome')+'">'+(!state.onboarded&&!isStandalone()?'Continue to Step 3':'Continue')+'</button></div>'+
   '</section>';
@@ -1829,7 +1832,7 @@ function finale(){
       '<a class="ctc-more" href="/called-to-create">Learn more about Called to Create →</a>'+
       '<span class="ctc-note">Waitlist members get a founding-member discount.</span>'+
     '</form>'+
-    '<div class="contrib"><img class="contrib-photo" src="/treasured-women.jpg" alt="Women served by The Treasured Foundation in Korah, Ethiopia" width="1100" loading="lazy"><span class="label">Optional contribution</span><p>This resource is yours free. If it encouraged you and you feel led to support this work, you are welcome to contribute any amount. Your support also brings me one step closer to returning to Africa to continue the work of The Treasured Foundation, the nonprofit I founded, serving families in Ethiopia who need safe homes, a way to earn a living, and hope for a brighter future. Giving is never required to use this guide.</p><a class="btn ghost contrib-btn" href="/?give=1">Sow a seed, any amount</a><a class="ctc-more" href="https://www.thetreasuredfoundation.org/" target="_blank" rel="noopener">See the work of The Treasured Foundation →</a></div>'+
+    '<div class="contrib"><img class="contrib-photo" src="/treasured-women.jpg" alt="Women served by The Treasured Foundation in Korah, Ethiopia" width="1100" loading="lazy"><span class="label">Optional contribution</span><p>This resource is yours free. If it encouraged you and you feel led to support this work, you are welcome to contribute any amount. Your support also brings me one step closer to returning to Africa to continue the work of The Treasured Foundation, the nonprofit I founded, serving families in Ethiopia who need safe homes, a way to earn a living, and hope for a brighter future. Giving is never required to use this guide.</p><a class="btn ghost contrib-btn" href="https://www.thetreasuredfoundation.org/donate" target="_blank" rel="noopener">Sow a seed, any amount</a><a class="ctc-more" href="https://www.thetreasuredfoundation.org/" target="_blank" rel="noopener">See the work of The Treasured Foundation →</a></div>'+
     '<div class="remember"><span class="eyebrow">Remember</span><p>'+(state.name?'<span class="who">'+nm()+'</span>, ':'')+(state.name?'God':'God')+' never called you to stay broken. He called you to believe again, rebuild with faith, and let the whole story give Him glory.</p></div>'+
     '<button class="btn ghost" type="button" data-go="choose">Return to the declarations</button>'+
   '</section>';
