@@ -562,6 +562,16 @@ body:not(.on-home) .vignette{background:radial-gradient(70% 80% at 50% 45%,rgba(
 .menu-btn{justify-self:start}
 .bar-r{justify-self:end;display:flex;align-items:center;gap:8px}
 .music{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-faint);display:grid;place-items:center;color:var(--mist);transition:color .3s,border-color .3s,box-shadow .3s}
+.bar-r{position:relative}
+.page.letter-page{gap:18px!important}
+.page.letter-page .dear{margin-bottom:-4px}
+.music-tip{position:absolute;top:calc(100% + 12px);right:0;width:230px;padding:14px 30px 14px 16px;border-radius:14px;background:#15120E;border:1px solid var(--gold);color:var(--ivory);font-family:var(--ui);font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:50;text-align:left}
+.music-tip:before{content:"";position:absolute;top:-7px;right:16px;width:12px;height:12px;background:#15120E;border-left:1px solid var(--gold);border-top:1px solid var(--gold);transform:rotate(45deg)}
+.music-tip b{display:block;color:var(--gold-bright);font-weight:600;margin-bottom:4px}
+.music-tip .mt-x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mist);font-size:18px;line-height:1;cursor:pointer;padding:4px}
+.music.hint{animation:mhint 1.8s ease-in-out infinite}
+@keyframes mhint{0%,100%{box-shadow:0 0 0 0 rgba(241,221,178,.0)}50%{box-shadow:0 0 0 7px rgba(241,221,178,.22)}}
+@media (prefers-reduced-motion:reduce){.music.hint{animation:none}}
 .music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .music[aria-pressed="true"]{color:var(--gold-bright);border-color:var(--gold);box-shadow:0 0 16px -4px rgba(241,221,178,.6)}
 @media (max-width:380px){.music{width:40px;height:40px}.mine{padding:8px 12px}}
@@ -980,6 +990,7 @@ body.on-home .app-credit{display:none}.home-credit{position:relative;z-index:2;m
     <span class="found" id="found"></span>
     <div class="bar-r">
     <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Play soft music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <div class="music-tip" id="musicTip" role="status" hidden><button type="button" class="mt-x" id="musicTipX" aria-label="Close">×</button><b>Soft music while you pray</b><span>Tap the music note to play gentle instrumental music while you listen and declare.</span></div>
     <button class="mine" id="openMine" type="button" aria-label="Open saved declarations">
       <img class="dia lit" src="diamond.png" alt="" aria-hidden="true" width="16" height="16">
       <b id="mineCount">0</b>
@@ -1538,7 +1549,7 @@ function backPage(){
 }
 var VOICE_SRC={"faith":"/audio/faith.mp3","healing":"/audio/healing.mp3","wisdom":"/audio/wisdom.mp3","family":"/audio/family.mp3","health":"/audio/health.mp3","finances":"/audio/finances.mp3","calling":"/audio/calling.mp3","protection":"/audio/protection.mp3","perseverance":"/audio/perseverance.mp3","legacy":"/audio/legacy.mp3","bling":"/audio/bling.mp3","letter":"/audio/letter.mp3"};
 var voice=null, voiceBtn=null;
-function stopVoice(){ if(voice){ try{voice.pause();}catch(e){} } if(voiceBtn){ voiceBtn.classList.remove("on"); voiceBtn.setAttribute("aria-pressed","false"); var sb=voiceBtn.querySelector(".lsub"); if(sb) sb.textContent=sb.getAttribute("data-idle"); } voice=null; voiceBtn=null; }
+function stopVoice(){ try{ if(music&&music.a&&music.a.volume<.35){ clearInterval(music.iv); music.a.volume=.35; } }catch(e){} if(voice){ try{voice.pause();}catch(e){} } if(voiceBtn){ voiceBtn.classList.remove("on"); voiceBtn.setAttribute("aria-pressed","false"); var sb=voiceBtn.querySelector(".lsub"); if(sb) sb.textContent=sb.getAttribute("data-idle"); } voice=null; voiceBtn=null; }
 function listenHTML(sub){ return '<button class="listen" type="button" id="listen" aria-pressed="false">'+
   '<span class="lav"><img src="crystal.jpg" alt="" width="64" height="64"><span class="play"><svg class="ic-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2 H5.6 V12 H3 Z M8.4 2 H11 V12 H8.4 Z" fill="currentColor"/></svg></span></span>'+
   '<span class="listen-txt"><em class="lk">Listen along</em><b>Declare it with me</b><span class="lsub" id="listenSub" data-idle="'+sub+'">'+sub+'</span></span>'+
@@ -1548,7 +1559,7 @@ function wireListen(file){
   var b=document.getElementById("listen"); if(!b) return; var sub=b.querySelector(".lsub");
   b.addEventListener("click",function(){
     if(voiceBtn===b&&voice){ if(voice.paused){ voice.play().catch(function(){}); b.classList.add("on"); b.setAttribute("aria-pressed","true"); } else { voice.pause(); b.classList.remove("on"); b.setAttribute("aria-pressed","false"); sub.textContent="Paused · tap to resume"; } return; }
-    stopVoice(); try{ if(music){ stopMusic(); var mb=document.getElementById("musicBtn"); if(mb){ mb.setAttribute("aria-pressed","false"); mb.setAttribute("aria-label","Play soft music"); } } }catch(e){}
+    stopVoice(); try{ if(music&&music.a){ clearInterval(music.iv); music.a.volume=.1; } }catch(e){}
     var a=new Audio(VOICE_SRC[file]||("audio/"+file+".mp3")); a.preload="auto"; voice=a; voiceBtn=b;
     b.classList.add("on"); b.setAttribute("aria-pressed","true"); sub.textContent="Loading…";
     a.addEventListener("timeupdate",function(){ if(voice===a&&!a.paused) sub.textContent="Playing · "+fmtT((a.duration||0)-a.currentTime); });
@@ -1571,7 +1582,7 @@ function letter(){
      '<p>These past two and a half years have been loss after loss after loss. That valley is where I\'ve grown closest to the Lord. I\'ve learned to hear His voice, to surrender what I can\'t control, and to keep declaring His promises when nothing around me looked like them yet.</p>'+
      '<p>I always thought I\'d share Broke to B.L.I.N.G.™ from the mountaintop. God asked me to share it right here, in the middle of the rebuild.</p>'+
      '<p>Maybe you\'re in the middle too. Your marriage, your finances, your children, your health, your sense of who you are. Whatever feels broken, you\'re not walking through it alone.</p>'+
-     '<p>B.L.I.N.G. was never about money. It stands for Believe Big, Leave a Legacy, Inspire Greatness, Never Give Up, and Glorify God. These are the declarations I speak over my life every day. I\'d love for you to speak them with me.</p>'+
+     '<p>B.L.I.N.G. was never about money. It stands for Believe Big, Leave a Legacy, Inspire Greatness, Never Give Up, and Glorify God. These are the declarations I speak over my own life every day. As you declare them, know that I am praying over you and standing with you, declaring God\'s goodness and His promises over your life.</p>'+
      '<div class="sig"><span>With love,</span><b>Crystal</b></div>'+
    '</article>'+
    '<div class="sec-foot"><button class="btn" type="button" data-go="'+(!state.onboarded&&!isStandalone()?'save':'welcome')+'">'+(!state.onboarded&&!isStandalone()?'Continue to Step 3':'Continue')+'</button></div>'+
@@ -1953,6 +1964,8 @@ function startMusic(){
   }catch(e){ return false; }
 }
 function stopMusic(){ if(!music) return; var m=music; music=null; clearInterval(m.iv); var a=m.a, v=a.volume, iv=setInterval(function(){ v=Math.max(0,v-.03); a.volume=v; if(v<=0){ clearInterval(iv); try{a.pause();}catch(e){} } },80); }
+
+(function(){try{var seen=false;try{seen=localStorage.getItem("bling-music-tip")==="1";}catch(e){} if(seen) return; var t=document.getElementById("musicTip"),b=document.getElementById("musicBtn"),x=document.getElementById("musicTipX"); if(!t||!b) return; function done(){ t.hidden=true; b.classList.remove("hint"); try{localStorage.setItem("bling-music-tip","1");}catch(e){} } setTimeout(function(){ t.hidden=false; b.classList.add("hint"); },2500); x.addEventListener("click",done); b.addEventListener("click",done); }catch(e){}})();
 document.getElementById("musicBtn").addEventListener("click",function(){
   var b=this; if(music){ stopMusic(); b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Play soft music"); }
   else if(startMusic()){ b.setAttribute("aria-pressed","true"); b.setAttribute("aria-label","Pause soft music"); toast("Soft music on","round"); }
