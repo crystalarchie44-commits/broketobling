@@ -1550,9 +1550,9 @@ function backPage(){
 var VOICE_SRC={"faith":"/audio/faith.mp3","healing":"/audio/healing.mp3","wisdom":"/audio/wisdom.mp3","family":"/audio/family.mp3","health":"/audio/health.mp3","finances":"/audio/finances.mp3","calling":"/audio/calling.mp3","protection":"/audio/protection.mp3","perseverance":"/audio/perseverance.mp3","legacy":"/audio/legacy.mp3","bling":"/audio/bling.mp3","letter":"/audio/letter.mp3"};
 var voice=null, voiceBtn=null;
 function stopVoice(){ try{ if(music&&music.a&&music.a.volume<.35){ clearInterval(music.iv); music.a.volume=.35; } }catch(e){} if(voice){ try{voice.pause();}catch(e){} } if(voiceBtn){ voiceBtn.classList.remove("on"); voiceBtn.setAttribute("aria-pressed","false"); var sb=voiceBtn.querySelector(".lsub"); if(sb) sb.textContent=sb.getAttribute("data-idle"); } voice=null; voiceBtn=null; }
-function listenHTML(sub){ return '<button class="listen" type="button" id="listen" aria-pressed="false">'+
+function listenHTML(sub,eb,tt){ eb=eb||"Listen along"; tt=tt||"Declare it with me"; return '<button class="listen" type="button" id="listen" aria-pressed="false">'+
   '<span class="lav"><img src="crystal.jpg" alt="" width="64" height="64"><span class="play"><svg class="ic-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2 H5.6 V12 H3 Z M8.4 2 H11 V12 H8.4 Z" fill="currentColor"/></svg></span></span>'+
-  '<span class="listen-txt"><em class="lk">Listen along</em><b>Declare it with me</b><span class="lsub" id="listenSub" data-idle="'+sub+'">'+sub+'</span></span>'+
+  '<span class="listen-txt"><em class="lk">'+eb+'</em><b>'+tt+'</b><span class="lsub" id="listenSub" data-idle="'+sub+'">'+sub+'</span></span>'+
   '<span class="wave" aria-hidden="true">'+(function(){var o="";for(var i=0;i<14;i++){o+='<i style="height:'+(6+Math.round(Math.abs(Math.sin(i*1.7))*16))+'px;animation-delay:'+(i*.07)+'s"></i>';}return o;})()+'</span></button>'; }
 function fmtT(t){ t=Math.max(0,Math.round(t||0)); return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2); }
 function wireListen(file){
@@ -1574,7 +1574,7 @@ function letter(){
    (!state.onboarded?setupSteps(2):'')+
    '<div class="head"><span class="eyebrow">'+(!state.onboarded?'Step 2 · A letter for you':'Before you begin')+'</span><h2>A letter from Crystal</h2></div>'+
    '<article class="page letter-page">'+
-     listenHTML('Her letter to you')+
+     listenHTML('Her letter to you','Press play','A quick hello from me')+
      '<p class="dear">Dear '+(state.name?nm():'sister')+',</p>'+
      '<p>For years, I believed Broke to B.L.I.N.G.™ would be a book one day.</p>'+
      '<p>I grew up poor, on welfare, dreaming bigger than anything I could see around me. Then God started opening doors only He could open. My husband, Mike Archie, made it to the NFL as a running back, a dream most people only watch on TV, until his career was cut short. I went on to build a team of more than 90,000 people and a multimillion-dollar business. I thought that was the story: the girl who started with nothing, and look what God did.</p>'+
