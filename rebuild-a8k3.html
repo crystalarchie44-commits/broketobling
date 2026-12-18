@@ -1967,7 +1967,7 @@ function startMusic(){
 }
 function stopMusic(){ if(!music) return; var m=music; music=null; clearInterval(m.iv); var a=m.a, v=a.volume, iv=setInterval(function(){ v=Math.max(0,v-.03); a.volume=v; if(v<=0){ clearInterval(iv); try{a.pause();}catch(e){} } },80); }
 
-(function(){try{var seen=false;try{seen=localStorage.getItem("bling-music-tip")==="1";}catch(e){} if(seen) return; var t=document.getElementById("musicTip"),b=document.getElementById("musicBtn"),x=document.getElementById("musicTipX"); if(!t||!b) return; function done(){ t.hidden=true; b.classList.remove("hint"); try{localStorage.setItem("bling-music-tip","1");}catch(e){} } setTimeout(function(){ t.hidden=false; b.classList.add("hint"); },2500); x.addEventListener("click",done); b.addEventListener("click",done); }catch(e){}})();
+(function(){try{var seen=false;try{seen=sessionStorage.getItem("bling-music-tip")==="1";}catch(e){} if(seen) return; var t=document.getElementById("musicTip"),b=document.getElementById("musicBtn"),x=document.getElementById("musicTipX"); if(!t||!b) return; function done(){ t.hidden=true; b.classList.remove("hint"); try{sessionStorage.setItem("bling-music-tip","1");}catch(e){} } setTimeout(function(){ t.hidden=false; b.classList.add("hint"); },2500); x.addEventListener("click",done); b.addEventListener("click",done); }catch(e){}})();
 document.getElementById("musicBtn").addEventListener("click",function(){
   var b=this; if(music){ stopMusic(); b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Play soft music"); }
   else if(startMusic()){ b.setAttribute("aria-pressed","true"); b.setAttribute("aria-label","Pause soft music"); toast("Soft music on","round"); }
