@@ -26,6 +26,8 @@
 <script>(function(){try{var q=location.search,ok=/[?&]access=/.test(q)||!!localStorage.getItem("bling-access")||!!localStorage.getItem("bling-declarations-v2")||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 if(/[?&]access=/.test(q)){localStorage.setItem("bling-access",JSON.stringify({via:(q.match(/access=([^&]*)/)||[])[1]||"link",at:Date.now()}));history.replaceState(null,"",location.pathname);}
 if(!ok){location.replace("/");}}catch(e){}})();</script>
+<script>(function(){try{var a=JSON.parse(localStorage.getItem("bling-access")||"{}");if(a.via==="daughterland")document.documentElement.classList.add("dl-member");}catch(e){}})();</script>
+<style>.dl-member .contrib,.dl-member .invite,.dl-member .fw-credit{display:none!important}.dl-member .nlt-credit{margin-top:0}</style>
 <title>Broke to B.L.I.N.G. Declarations</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -988,7 +990,7 @@ body.on-home .app-credit{display:none}.home-credit{position:relative;z-index:2;m
 </header>
 
 <main class="wrap" id="app"></main>
-<div class="app-credit">App created with <span class="hrt" aria-label="love">♥</span> by <b>FutureWorks</b><br><a href="https://gofutureworks.com/custom-app" target="_blank" rel="noopener">Want your own custom app? Apply here →</a><span class="nlt-credit">Scripture quotations marked NLT are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</span></div>
+<div class="app-credit"><span class="fw-credit">App created with <span class="hrt" aria-label="love">♥</span> by <b>FutureWorks</b><br><a href="https://gofutureworks.com/custom-app" target="_blank" rel="noopener">Want your own custom app? Apply here →</a></span><span class="nlt-credit">Scripture quotations marked NLT are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</span></div>
 
 <div class="drawer" id="navDrawer" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="navTitle">
@@ -1655,7 +1657,7 @@ function todaysWord(){
   return {s:sec,i:(seed*7+3)%7};
 }
 function greeting(){ var h=new Date().getHours(); return h<12?"Good morning":(h<17?"Good afternoon":"Good evening"); }
-function creditHTML(){ return '<p class="home-credit">App created with <span class="hrt" aria-label="love">♥</span> by <b>FutureWorks</b><br><a href="https://gofutureworks.com/custom-app" target="_blank" rel="noopener">Want your own custom app? Apply here →</a><span class="nlt-credit">Scripture quotations marked NLT are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</span></p>'; }
+function creditHTML(){ return '<p class="home-credit"><span class="fw-credit">App created with <span class="hrt" aria-label="love">♥</span> by <b>FutureWorks</b><br><a href="https://gofutureworks.com/custom-app" target="_blank" rel="noopener">Want your own custom app? Apply here →</a></span><span class="nlt-credit">Scripture quotations marked NLT are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</span></p>'; }
 function welcome(){
   var tw=todaysWord(), showIns=!isStandalone()&&!state.installSeen;
   app.innerHTML='<section class="screen">'+
