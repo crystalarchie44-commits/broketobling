@@ -563,6 +563,7 @@ body:not(.on-home) .vignette{background:radial-gradient(70% 80% at 50% 45%,rgba(
 .bar-r{justify-self:end;display:flex;align-items:center;gap:8px}
 .music{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-faint);display:grid;place-items:center;color:var(--mist);transition:color .3s,border-color .3s,box-shadow .3s}
 .bar-r{position:relative}
+.contrib-photo{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 16px;border:1px solid rgba(217,188,134,.35)}
 .page.letter-page{gap:18px!important}
 .page.letter-page .dear{margin-bottom:-4px}
 .music-tip{position:absolute;top:calc(100% + 12px);right:0;width:230px;padding:14px 30px 14px 16px;border-radius:14px;background:#15120E;border:1px solid var(--gold);color:var(--ivory);font-family:var(--ui);font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:50;text-align:left}
@@ -1828,7 +1829,7 @@ function finale(){
       '<a class="ctc-more" href="/called-to-create">Learn more about Called to Create →</a>'+
       '<span class="ctc-note">Waitlist members get a founding-member discount.</span>'+
     '</form>'+
-    '<div class="contrib"><span class="label">Optional contribution</span><p>This resource is yours free. If it encouraged you and you feel led to support this work, you are welcome to contribute any amount. Your support also brings me one step closer to returning to Africa to continue the work of The Treasured Foundation, the nonprofit I founded, serving families in Ethiopia who need safe homes, a way to earn a living, and hope for a brighter future. Giving is never required to use this guide.</p><a class="btn ghost contrib-btn" href="/?give=1">Sow a seed, any amount</a><a class="ctc-more" href="https://www.thetreasuredfoundation.org/" target="_blank" rel="noopener">See the work of The Treasured Foundation →</a></div>'+
+    '<div class="contrib"><img class="contrib-photo" src="/treasured-women.jpg" alt="Women served by The Treasured Foundation in Korah, Ethiopia" width="1100" loading="lazy"><span class="label">Optional contribution</span><p>This resource is yours free. If it encouraged you and you feel led to support this work, you are welcome to contribute any amount. Your support also brings me one step closer to returning to Africa to continue the work of The Treasured Foundation, the nonprofit I founded, serving families in Ethiopia who need safe homes, a way to earn a living, and hope for a brighter future. Giving is never required to use this guide.</p><a class="btn ghost contrib-btn" href="/?give=1">Sow a seed, any amount</a><a class="ctc-more" href="https://www.thetreasuredfoundation.org/" target="_blank" rel="noopener">See the work of The Treasured Foundation →</a></div>'+
     '<div class="remember"><span class="eyebrow">Remember</span><p>'+(state.name?'<span class="who">'+nm()+'</span>, ':'')+(state.name?'God':'God')+' never called you to stay broken. He called you to believe again, rebuild with faith, and let the whole story give Him glory.</p></div>'+
     '<button class="btn ghost" type="button" data-go="choose">Return to the declarations</button>'+
   '</section>';
