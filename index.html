@@ -143,7 +143,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
           <p class="bling">Believe Big. Leave a Legacy. Inspire Greatness. Never Give Up. Glorify God.</p>
           <p>No card, no catch. I simply want you to have these declarations.</p>
         </div>
-        <div class="seed" id="seed">
+        <div class="seed" id="seed" hidden style="display:none">
           <span class="m-lbl">Feel led to sow a seed?</span>
           <p>Giving is never expected. If these declarations have blessed you and you feel led to sow a seed, your gift goes to <b>The Treasured Foundation</b>, the nonprofit I founded. We walk alongside women and their families in Korah, Ethiopia, helping them start small businesses, provide for their children, and build a future full of hope. You choose where your gift goes: empower a woman, help build homes, or become a key donor and help keep us on the ground in Korah.</p>
           <a href="https://www.thetreasuredfoundation.org/donate" target="_blank" rel="noopener">Sow a seed →</a>
@@ -195,7 +195,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
 <script>
 (function(){
   var SB_URL="https://ukneifazkwdjljswxoab.supabase.co", SB_KEY="sb_publishable_45MaLGTuGjW493HuzgwQ5w_YFossgrZ";
-  var give=/[?&](give|support)=1/.test(location.search);
+  var give=false /* giving paused until TN charity registration */;
   var $=function(id){return document.getElementById(id);};
   var amt=$("amt"), email=$("email"), msg=$("msg"), cta=$("cta");
   var CHIPS=give?[5,10,25,50]:[0,5,10,25];
@@ -259,7 +259,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
 /* PayPal + Venmo: buttons appear for amounts of $1 or more, once PayPal is set up in Netlify */
 (function(){
   var wrap=document.getElementById("ppWrap"), amtEl=document.getElementById("amt"), emEl=document.getElementById("email"), fnEl=document.getElementById("fname"), msgEl=document.getElementById("msg"), pubEl=document.getElementById("pub");
-  var give=/[?&](give|support)=1/.test(location.search), ready=false;
+  var give=false /* giving paused until TN charity registration */, ready=false;
   function cents(){ return Math.round((parseFloat(amtEl.value)||0)*100); }
   function sync(){ wrap.hidden=!(ready&&cents()>=100); }
   ["input","change","click"].forEach(function(ev){ document.getElementById("buy").addEventListener(ev,function(){ setTimeout(sync,0); }); });
@@ -299,7 +299,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 16px 16px;display:flex;justif
 /* Mobile: a sticky "I want this!" bar once the price box has scrolled away */
 (function(){
   var side=document.getElementById("side"), st=document.getElementById("stick");
-  if(/[?&](give|support)=1/.test(location.search)){ st.querySelector("span").innerHTML="<b>Sow a seed, any amount</b>Supports The Treasured Foundation"; st.querySelector("a").textContent="Give now"; document.querySelector("#again p").textContent="Feel led to sow a seed?"; document.querySelector("#again a").textContent="Give now"; }
+  if(false /* giving paused until TN charity registration */){ st.querySelector("span").innerHTML="<b>Sow a seed, any amount</b>Supports The Treasured Foundation"; st.querySelector("a").textContent="Give now"; document.querySelector("#again p").textContent="Feel led to sow a seed?"; document.querySelector("#again a").textContent="Give now"; }
   document.querySelectorAll("[data-to-side]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); side.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(function(){ var f=document.getElementById("fname"); if(f&&!document.getElementById("buy").hidden) f.focus({preventScroll:true}); },700); }); });
   function upd(){ var r=side.getBoundingClientRect(), ag=document.getElementById("again").getBoundingClientRect(), on=r.bottom<0&&ag.top>innerHeight-40&&!document.getElementById("buy").hidden; st.classList.toggle("on",on); st.setAttribute("aria-hidden",String(!on)); st.querySelector("a").tabIndex=on?0:-1; }
   addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();

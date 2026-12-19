@@ -27,7 +27,7 @@
 if(/[?&]access=/.test(q)){localStorage.setItem("bling-access",JSON.stringify({via:(q.match(/access=([^&]*)/)||[])[1]||"link",at:Date.now()}));history.replaceState(null,"",location.pathname);}
 if(!ok){location.replace("/");}}catch(e){}})();</script>
 <script>(function(){try{var a=JSON.parse(localStorage.getItem("bling-access")||"{}");if(a.via==="daughterland")document.documentElement.classList.add("dl-member");}catch(e){}})();</script>
-<style>.dl-member .contrib,.dl-member .invite,.dl-member .fw-credit,.dl-member .letter-give{display:none!important}.dl-member .nlt-credit{margin-top:0}</style>
+<style>.contrib,.letter-give{display:none!important}/* giving paused until TN charity registration */.dl-member .contrib,.dl-member .invite,.dl-member .fw-credit,.dl-member .letter-give{display:none!important}.dl-member .nlt-credit{margin-top:0}</style>
 <title>Broke to B.L.I.N.G. Declarations</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
